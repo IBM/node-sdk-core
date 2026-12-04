@@ -41,8 +41,8 @@
     "@commitlint/cli": "12.1.4",
     "@commitlint/config-conventional": "7.6.0",
     "@masterodin/publisher": "0.10.0",
-    "@microsoft/api-documenter": "7.30.14",
-    "@microsoft/api-extractor": "7.59.1",
+    "@microsoft/api-documenter": "7.30.21",
+    "@microsoft/api-extractor": "7.60.2",
     "@semantic-release/changelog": "6.0.3",
     "@semantic-release/git": "10.0.1",
     "@types/extend": "3.0.4",
@@ -83,7 +83,7 @@
     "load-esm": "1.0.3",
     "mime-types": "2.1.35",
     "retry-axios": "2.6.0",
-    "tough-cookie": "6.0.2"
+    "tough-cookie": "6.1.0"
   },
   "overrides": {
     "semver": "7.5.3",
