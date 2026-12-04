@@ -1,3 +1,10 @@
+## [5.9.6](https://github.com/IBM/node-sdk-core/compare/v5.9.5...v5.9.6) (2026-12-04)
+
+
+### Bug Fixes
+
+* **deps:** bump vulnerable packages ([#389](https://github.com/IBM/node-sdk-core/issues/389)) ([35a0139](https://github.com/IBM/node-sdk-core/commit/35a0139114993004de0e91ab9d9dfe36993f03f9))
+
 ## [5.9.5](https://github.com/IBM/node-sdk-core/compare/v5.9.4...v5.9.5) (2026-11-25)
 
 
