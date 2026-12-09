@@ -1,3 +1,10 @@
+## [5.9.7](https://github.com/IBM/node-sdk-core/compare/v5.9.6...v5.9.7) (2026-12-09)
+
+
+### Bug Fixes
+
+* bump form-data to avoid CVEs ([#390](https://github.com/IBM/node-sdk-core/issues/390)) ([cccf78d](https://github.com/IBM/node-sdk-core/commit/cccf78d1861d1bbac4c78b609daa80009611ed4c))
+
 ## [5.9.6](https://github.com/IBM/node-sdk-core/compare/v5.9.5...v5.9.6) (2026-12-04)
 
 
