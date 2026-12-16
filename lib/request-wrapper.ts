@@ -581,7 +581,13 @@ function parsePath(path: string, params: Object): string {
     return path;
   }
   return Object.keys(params).reduce((parsedPath, param) => {
-    const value = encodeURIComponent(params[param]);
+    const rawValue = String(params[param]);
+    // "." and ".." are not altered by encoding but are removed by URL
+    // normalization, which would silently retarget the request.
+    if (rawValue === '.' || rawValue === '..') {
+      throw new Error(`Path parameter '${param}' must not be '.' or '..'.`);
+    }
+    const value = encodeURIComponent(rawValue);
     return parsedPath.replace(new RegExp(`{${param}}`), value);
   }, path);
 }
