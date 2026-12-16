@@ -379,6 +379,40 @@ describe('sendRequest', () => {
     expect(mockAxiosInstance.mock.calls).toHaveLength(1);
   });
 
+  it.each(['.', '..'])("should reject the dot-segment path parameter '%s'", async (value) => {
+    const parameters = {
+      defaultOptions: { serviceUrl: 'https://example.ibm.com' },
+      options: {
+        url: '/v1/environments/{environment_id}/configurations/{configuration_id}',
+        path: { environment_id: 'environment-id', configuration_id: value },
+        method: 'GET',
+      },
+    };
+
+    await expect(requestWrapperInstance.sendRequest(parameters)).rejects.toThrow(
+      /Path parameter 'configuration_id' must not be/
+    );
+    expect(mockAxiosInstance).not.toHaveBeenCalled();
+  });
+
+  it('should still encode other special path parameter values', async () => {
+    const parameters = {
+      defaultOptions: { serviceUrl: 'https://example.ibm.com' },
+      options: {
+        url: '/v1/{a}/{b}/{c}',
+        path: { a: 'x/y', b: '...', c: '%2e' },
+        method: 'GET',
+        headers: {},
+      },
+    };
+    mockAxiosInstance.mockResolvedValue(axiosResolveValue);
+
+    await requestWrapperInstance.sendRequest(parameters);
+    expect(mockAxiosInstance.mock.calls[0][0].url).toEqual(
+      'https://example.ibm.com/v1/x%2Fy/.../%252e'
+    );
+  });
+
   it('should send a request with Host header set in default options', async () => {
     const parameters = {
       defaultOptions: {
