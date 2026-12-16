@@ -1,3 +1,10 @@
+## [5.9.8](https://github.com/IBM/node-sdk-core/compare/v5.9.7...v5.9.8) (2026-12-16)
+
+
+### Bug Fixes
+
+* reject '.' and '..' path parameter values ([#391](https://github.com/IBM/node-sdk-core/issues/391)) ([d26fa43](https://github.com/IBM/node-sdk-core/commit/d26fa43fb3d615e4e5d9bc39f139ab8c3f146009))
+
 ## [5.9.7](https://github.com/IBM/node-sdk-core/compare/v5.9.6...v5.9.7) (2026-12-09)
 
 
