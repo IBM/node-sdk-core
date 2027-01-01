@@ -14,6 +14,7 @@
  * limitations under the License.
  */
 
+const FormData = require('form-data');
 const fs = require('fs');
 const https = require('https');
 const { Readable } = require('stream');
@@ -1239,6 +1240,21 @@ describe('gzipRequestBody', () => {
     expect(gzipSpy).toHaveBeenCalled();
     expect(headers['Content-Encoding']).toBe('gzip');
     // If UTF-8 has been assumed the data will not match
+    expect(zlib.gunzipSync(data)).toEqual(originalData);
+  });
+
+  it('should compress form data into a buffer', async () => {
+    const form = new FormData();
+    form.append('name', 'value');
+    // Use an invalid UTF-8 overlong encoding as example binary data
+    form.append('file', Buffer.from('f08282ac', 'hex'), 'file.bin');
+    const originalData = form.getBuffer();
+    const headers = {};
+
+    const data = await requestWrapperInstance.gzipRequestBody(form, headers);
+    expect(data).toBeInstanceOf(Buffer);
+    expect(gzipSpy).toHaveBeenCalled();
+    expect(headers['Content-Encoding']).toBe('gzip');
     expect(zlib.gunzipSync(data)).toEqual(originalData);
   });
 

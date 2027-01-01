@@ -14,7 +14,7 @@
  * limitations under the License.
  */
 
-import { Stream } from 'stream';
+import { Readable, Stream } from 'stream';
 
 /**
  * Helper method that can be bound to a stream - it captures all of the results, and returns a promise that resolves to the final buffer
@@ -36,5 +36,10 @@ export function streamToPromise(stream: Stream): Promise<any> {
         resolve(Buffer.isBuffer(results[0]) ? Buffer.concat(results) : results);
       })
       .on('error', reject);
+
+    // FormData does not start emitting data when a 'data' listener is added
+    if (typeof (stream as Readable).resume === 'function') {
+      (stream as Readable).resume();
+    }
   });
 }

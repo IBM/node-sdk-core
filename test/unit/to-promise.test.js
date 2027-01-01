@@ -17,6 +17,7 @@
 const crypto = require('crypto');
 const fs = require('fs');
 const path = require('path');
+const FormData = require('form-data');
 const { Transform } = require('stream');
 const toPromise = require('../../dist/lib/stream-to-promise').streamToPromise;
 
@@ -72,5 +73,12 @@ describe('toPromise()', () => {
     const file = fs.createReadStream(path.join(__dirname, '../resources/weather-data-train.csv'));
     file.setEncoding('utf-8');
     return expect(toPromise(file)).resolves.toBeInstanceOf(Array);
+  });
+
+  // Testing form data, which does not start flowing when a 'data' listener is added
+  it('should resolve with results array (form data)', () => {
+    const form = new FormData();
+    form.append('name', 'value');
+    return expect(toPromise(form)).resolves.toContain('value');
   });
 });
