@@ -539,7 +539,9 @@ export class RequestWrapper {
     try {
       if (isStream(data)) {
         const streamData = await streamToPromise(data);
-        reqBuffer = Buffer.isBuffer(streamData) ? streamData : Buffer.from(streamData.join(''));
+        reqBuffer = Buffer.isBuffer(streamData)
+          ? streamData
+          : Buffer.concat(streamData.map((chunk) => Buffer.from(chunk)));
       } else if (Buffer.isBuffer(data)) {
         reqBuffer = data;
       } else if (data.toString && data.toString() !== '[object Object]' && !Array.isArray(data)) {
